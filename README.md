@@ -45,6 +45,7 @@ pilates-dluxe/
 │       │   ├── dashboard/         # Credits, upcoming, history, stats
 │       │   └── admin/             # Plans + Schedules CRUD consoles
 │       └── types/api.ts           # TypeScript mirrors of backend DTOs
+├── Dockerfile                     # Root-level multi-stage build (Render's default dockerfile path)
 ├── render.yaml                    # Render blueprint (API + free PostgreSQL)
 └── README.md
 ```

@@ -5,8 +5,8 @@ services:
     name: pilates-dluxe-api
     runtime: docker
     plan: free
-    dockerfilePath: ./backend/Dockerfile
-    dockerContext: ./backend
+    # CHANGE: Dockerfile moved to the repo ROOT, so Render's default path (./Dockerfile) and
+    # build context (./) are used - no dockerfilePath/dockerContext overrides needed
     healthCheckPath: /api/actuator/health
     envVars:
       # CHANGE: inject DB connection parts from the database resource below.
