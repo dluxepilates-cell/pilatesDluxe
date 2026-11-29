@@ -24,7 +24,8 @@ public class AdminInitializer {
     public ApplicationRunner bootstrapAdmin() {
         return args -> {
             String email = appProperties.admin().email();
-            if (!userRepository.existsByEmailIgnoreCase(email)) {
+            var existing = userRepository.findByEmailIgnoreCase(email);
+            if (existing.isEmpty()) {
                 User admin = User.builder()
                         .name("Studio Admin")
                         .email(email)
@@ -33,6 +34,14 @@ public class AdminInitializer {
                         .build();
                 userRepository.save(admin);
                 log.info("Bootstrap admin created for {}", email);
+            } else if (existing.get().getRole() == Role.ADMIN
+                    // CHANGE: BCrypt is one-way, so a forgotten ADMIN_PASSWORD cannot be decrypted - instead,
+                    // the env var is the source of truth: if it no longer matches the stored hash, rotate the
+                    // hash on boot (only for the bootstrap admin; member passwords are never touched)
+                    && !passwordEncoder.matches(appProperties.admin().password(), existing.get().getPasswordHash())) {
+                existing.get().setPasswordHash(passwordEncoder.encode(appProperties.admin().password()));
+                userRepository.save(existing.get());
+                log.info("Bootstrap admin password rotated to match ADMIN_PASSWORD env for {}", email);
             }
         };
     }
