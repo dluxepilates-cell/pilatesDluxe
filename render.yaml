@@ -44,10 +44,11 @@ services:
         sync: false
 
 # CHANGE: modern blueprint spec provisions PostgreSQL under a top-level `databases` key -
-# the old pserv + databaseName/databaseUser fields were rejected by Render's validator
+# the old pserv + databaseName/databaseUser fields were rejected by Render's validator.
+# NOTE: postgresMajor is intentionally omitted - not supported by all Render blueprint validators;
+# Render picks the Postgres version itself (app + Flyway are version-agnostic)
 databases:
   - name: pilates-dluxe-db
     databaseName: pilates_dluxe
     user: pilates
     plan: free
-    postgresMajor: "16"
