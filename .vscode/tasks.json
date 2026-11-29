@@ -1,0 +1,62 @@
+// ============================================================================
+// VS Code task runner for Pilates D'Luxe
+// ----------------------------------------------------------------------------
+// These tasks simply call ./dev.sh (see that file for how tools are found).
+// The default build task starts the WHOLE stack, so:
+//   Terminal menu -> Run Build Task  (or press Cmd+Shift+B / Ctrl+Shift+B)
+// starts PostgreSQL + backend + frontend in one go.
+// ============================================================================
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "PD: Start Everything (db + backend + frontend)",
+      "type": "shell",
+      "command": "./dev.sh all",
+      "options": { "cwd": "${workspaceFolder}" },
+      "group": { "kind": "build", "isDefault": true },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "PD: Stop Everything",
+      "type": "shell",
+      "command": "./dev.sh stop",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "PD: Status (what is running?)",
+      "type": "shell",
+      "command": "./dev.sh status",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "PD: Start Database only",
+      "type": "shell",
+      "command": "./dev.sh db",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "PD: Start Backend only (:8080)",
+      "type": "shell",
+      "command": "./dev.sh backend",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    },
+    {
+      "label": "PD: Start Frontend only (:5173)",
+      "type": "shell",
+      "command": "./dev.sh frontend",
+      "options": { "cwd": "${workspaceFolder}" },
+      "presentation": { "reveal": "always", "panel": "dedicated", "clear": true },
+      "problemMatcher": []
+    }
+  ]
+}

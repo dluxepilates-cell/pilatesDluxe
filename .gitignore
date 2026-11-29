@@ -3,7 +3,8 @@ backend/target/
 *.class
 .idea/
 *.iml
-.vscode/
+.vscode/*
+!.vscode/tasks.json
 
 # Frontend
 frontend/node_modules/
