@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { CalendarDays, CreditCard, LayoutDashboard, LogOut, Moon, Settings2, ShieldCheck, Sun, Sparkles, Users } from "lucide-react";
+import { CalendarDays, CreditCard, LayoutDashboard, LogOut, Moon, Settings2, Sun, Sparkles, Users } from "lucide-react";
 import { useAuth } from "@/features/auth/AuthContext";
 import { cn } from "@/lib/format";
 import { initialTheme, saveTheme } from "@/lib/theme";
@@ -40,7 +40,7 @@ export function AppLayout({ children }: { children: ReactNode }) {
             </div>
             <div>
               <h1 className="text-base font-bold uppercase tracking-widest">PILATES D&apos;LUXE</h1>
-              <p className="text-xs text-stone-500 dark:text-stone-400">Noida Extension • Sec 16B</p>
+              <p className="text-xs text-stone-500 dark:text-stone-400">Sec-14 Faridabad</p>
             </div>
           </Link>
 
@@ -108,9 +108,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
       <main className="mx-auto max-w-6xl px-4 py-8">{children}</main>
 
       <footer className="border-t border-stone-200 py-6 text-center text-xs text-stone-400 dark:border-stone-800">
+        {/* CHANGE: studio branding footer text as requested */}
         <span className="inline-flex items-center gap-1.5">
           <Sparkles className="h-3 w-3 text-amber-500" />
-          Boutique Reformer Studio • Powered by <ShieldCheck className="h-3 w-3" /> Spring Boot + React
+          Pilates D&apos;Luxe Powered by Fitness
         </span>
       </footer>
     </div>

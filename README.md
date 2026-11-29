@@ -1,6 +1,6 @@
 # PILATES D'LUXE — Full-Stack Booking Platform
 
-A production-style booking website for **Pilates D'Luxe (Noida Extension, India)**: members browse class
+A production-style booking website for **Pilates D'Luxe (Sec-14 Faridabad, India)**: members browse class
 schedules, buy dynamic session plans in INR (e.g. "8 sessions in 30 days"), book weekly slots, and track
 remaining credits + booking history. Studio admins manage plans and schedules via a CRUD console — every
 value lives in PostgreSQL, nothing is hardcoded, and pricing edits go live instantly with no redeploy.
