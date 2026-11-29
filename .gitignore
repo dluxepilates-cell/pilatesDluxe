@@ -20,3 +20,6 @@ backend/.env
 *.log
 pgdata/
 tools/
+
+# dev.sh runtime logs
+.dev-logs/
