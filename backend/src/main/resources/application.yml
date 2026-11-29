@@ -1,0 +1,57 @@
+spring:
+  application:
+    name: pilates-dluxe-backend
+  datasource:
+    # CHANGE: all infra values injected via env vars (DB_URL / DB_USERNAME / DB_PASSWORD) - no hardcoded DB config
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/pilates_dluxe}
+    username: ${DB_USERNAME:pilates}
+    password: ${DB_PASSWORD:pilates}
+    hikari:
+      maximum-pool-size: 5 # CHANGE: Render free Postgres allows limited connections, keep pool small
+  jpa:
+    open-in-view: false # CHANGE: disabled to avoid lazy-loading on view layer (audit best practice)
+    hibernate:
+      ddl-auto: validate # CHANGE: schema owned by Flyway, Hibernate only validates
+    # CHANGE: no hibernate.jdbc.time_zone override - LocalTime/TIME roundtrip must use the JVM zone (pinned
+    # to Asia/Kolkata in main()); a UTC override shifted TIME columns by +5:30 (found in E2E testing)
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
+server:
+  port: ${PORT:8080}
+  # CHANGE: context path /api so frontend base URL is simply {host}/api/v1
+  servlet:
+    context-path: /api
+
+springdoc:
+  swagger-ui:
+    path: /swagger-ui.html # CHANGE: Swagger UI served at /api/swagger-ui.html
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+# CHANGE: application-specific configuration (secrets come ONLY from environment)
+app:
+  jwt:
+    secret: ${JWT_SECRET:dev-only-secret-key-please-override-with-32+chars!}
+    access-ttl-minutes: 15       # CHANGE: short-lived access token (security default)
+    refresh-ttl-days: 7          # CHANGE: long-lived refresh token stored as HttpOnly cookie
+    issuer: pilates-dluxe
+  cors:
+    # CHANGE: origins restricted via CORS_ORIGIN env var (comma separated), never "*"
+    allowed-origins: ${CORS_ORIGIN:http://localhost:5173,http://localhost:4173}
+  admin:
+    email: ${ADMIN_EMAIL:admin@pilatesdluxe.in}
+    # CHANGE: bootstrap admin password overridable via env; MUST be changed in production
+    password: ${ADMIN_PASSWORD:Admin@12345}
+  # CHANGE: binds to AppProperties.advanceDays - members can book at most this many days ahead
+  advance-days: 14
+  credit-sweep-cron: "0 0 * * * *" # CHANGE: hourly job marks expired credit bundles
+
+logging:
+  level:
+    com.pilatesdluxe: INFO

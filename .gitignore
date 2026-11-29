@@ -1,0 +1,22 @@
+# Backend
+backend/target/
+*.class
+.idea/
+*.iml
+.vscode/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+frontend/.env.*.local
+
+# Env files with secrets - never commit (audit requirement)
+backend/.env
+*.env.local
+
+# OS / logs
+.DS_Store
+*.log
+pgdata/
+tools/

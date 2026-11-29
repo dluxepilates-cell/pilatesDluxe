@@ -1,0 +1,27 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* CHANGE: global font stack tuned for the boutique brand (system serif for headings via font feature) */
+html {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family:
+    ui-sans-serif,
+    system-ui,
+    -apple-system,
+    "Segoe UI",
+    Roboto,
+    "Helvetica Neue",
+    Arial,
+    sans-serif;
+}
+
+/* CHANGE: native date/time pickers get dark-mode friendly styling */
+.dark input[type="date"],
+.dark input[type="time"] {
+  color-scheme: dark;
+}

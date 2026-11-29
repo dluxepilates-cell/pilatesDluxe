@@ -1,0 +1,44 @@
+# CHANGE: Render blueprint - one commit deploys backend + PostgreSQL together
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: pilates-dluxe-api
+    runtime: docker
+    plan: free
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/actuator/health
+    envVars:
+      - key: DB_URL
+        fromService:
+          type: pserv
+          name: pilates-dluxe-db
+          property: connectionString
+      - key: DB_USERNAME
+        fromService:
+          type: pserv
+          name: pilates-dluxe-db
+          property: user
+      - key: DB_PASSWORD
+        fromService:
+          type: pserv
+          name: pilates-dluxe-db
+          property: password
+      # CHANGE: JWT_SECRET is generated per-deploy - never committed to git
+      - key: JWT_SECRET
+        generateValue: true
+      - key: ADMIN_EMAIL
+        value: admin@pilatesdluxe.in
+      - key: ADMIN_PASSWORD
+        sync: false # CHANGE: set manually in the Render dashboard
+      # CHANGE: must exactly match the deployed Vercel URL (add any custom domains, comma separated)
+      - key: CORS_ORIGIN
+        sync: false
+
+  - type: pserv
+    name: pilates-dluxe-db
+    plan: free
+    runtime: postgresql
+    # NOTE: Render's free PostgreSQL is a private service - reachable only from services in this blueprint
+    databaseName: pilates_dluxe
+    databaseUser: pilates
