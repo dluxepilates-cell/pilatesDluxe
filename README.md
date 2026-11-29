@@ -91,6 +91,23 @@ RBAC → 403, unauthenticated → 401, unexpected → 500 with no stack-trace le
 
 ## 3. Local development
 
+### Fastest way — the `dev.sh` launcher
+
+```bash
+cd pilates-dluxe
+./dev.sh all        # starts PostgreSQL + backend + frontend and waits for health checks
+./dev.sh status     # shows what is running on :5432 / :8080 / :5173
+./dev.sh stop       # stops backend + frontend   (./dev.sh stop all also stops PostgreSQL)
+./dev.sh backend    # start just the API          (./dev.sh frontend for just the SPA)
+```
+
+The script auto-finds Java 21 / Maven / Node (PATH → `JAVA_HOME` → `/Library/Java/JavaVirtualMachines` →
+`~/.nvm/*` → the local `tools/` dir), validates macOS's `/usr/bin/java` stub, builds the backend jar on first
+run, runs `npm install` when `node_modules` is missing, and initialises the local Postgres cluster on first
+run. Logs land in `.dev-logs/`. Override paths with `PILATES_TOOLS_DIR`, `PILATES_PG_BIN`, `PILATES_PGDATA`.
+
+### Manual step-by-step
+
 Prerequisites: **Java 21**, **Maven 3.9+**, **Node 20+**, and a PostgreSQL 16 instance
 (Docker example below; any Postgres works — adjust `DB_URL`).
 
