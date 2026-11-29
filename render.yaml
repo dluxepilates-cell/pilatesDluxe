@@ -9,31 +9,27 @@ services:
     dockerContext: ./backend
     healthCheckPath: /api/actuator/health
     envVars:
-      # CHANGE: Render's connectionString is postgres:// (not JDBC) - inject the parts instead and let
-      # application.yml compose jdbc:postgresql://$DB_HOST:$DB_PORT/$DB_NAME (see DB_* keys below)
+      # CHANGE: inject DB connection parts from the database resource below.
+      # (Render's connectionString property is a postgres:// URL, which Spring's datasource cannot use
+      # directly - application.yml composes jdbc:postgresql://$DB_HOST:$DB_PORT/$DB_NAME from these parts)
       - key: DB_HOST
-        fromService:
-          type: pserv
+        fromDatabase:
           name: pilates-dluxe-db
           property: host
       - key: DB_PORT
-        fromService:
-          type: pserv
+        fromDatabase:
           name: pilates-dluxe-db
           property: port
       - key: DB_NAME
-        fromService:
-          type: pserv
+        fromDatabase:
           name: pilates-dluxe-db
           property: database
       - key: DB_USERNAME
-        fromService:
-          type: pserv
+        fromDatabase:
           name: pilates-dluxe-db
           property: user
       - key: DB_PASSWORD
-        fromService:
-          type: pserv
+        fromDatabase:
           name: pilates-dluxe-db
           property: password
       # CHANGE: JWT_SECRET is generated per-deploy - never committed to git
@@ -47,10 +43,11 @@ services:
       - key: CORS_ORIGIN
         sync: false
 
-  - type: pserv
-    name: pilates-dluxe-db
-    plan: free
-    runtime: postgresql
-    # NOTE: Render's free PostgreSQL is a private service - reachable only from services in this blueprint
+# CHANGE: modern blueprint spec provisions PostgreSQL under a top-level `databases` key -
+# the old pserv + databaseName/databaseUser fields were rejected by Render's validator
+databases:
+  - name: pilates-dluxe-db
     databaseName: pilates_dluxe
-    databaseUser: pilates
+    user: pilates
+    plan: free
+    postgresMajor: "16"
