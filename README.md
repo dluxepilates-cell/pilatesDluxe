@@ -56,7 +56,9 @@ pilates-dluxe/
   and kept **in memory only** on the SPA; the **refresh token (7 days)** is an opaque random string stored as a
   SHA-256 hash in `users` and delivered in an **HttpOnly, Secure, SameSite=None cookie** scoped to
   `path=/api/v1/auth`. Every refresh **rotates** the token; logout revokes the stored hash server-side.
-  Bootstrap admin is created at startup from `ADMIN_EMAIL` / `ADMIN_PASSWORD`.
+  Bootstrap admin is created at startup from `ADMIN_EMAIL` / `ADMIN_PASSWORD`. BCrypt hashes are one-way, so a
+  forgotten admin password is recovered by **rotation**: change `ADMIN_PASSWORD` and redeploy - the stored hash
+  is updated on boot (members' passwords are never touched).
 - **Plans (dynamic, INR)**: admins CRUD plans (`name`, `session count`, `validity days`, `price_inr`, `badge`,
   `active` toggle). Members see only active plans, sorted by price. Purchase snapshots the price into the
   credit bundle so later price edits never affect past buyers. *(Payment capture is mocked — see §7.)*
@@ -167,7 +169,7 @@ refund → RBAC → admin CRUD → swagger) was executed against a live API + Po
 | `DB_USERNAME` / `DB_PASSWORD` | `pilates` / `pilates` | DB credentials |
 | `JWT_SECRET` | 32+ random chars | **must** be ≥32 chars; app refuses to boot otherwise |
 | `CORS_ORIGIN` | `https://your-app.vercel.app` | comma-separated allowed origins; never `*` |
-| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | `admin@pilatesdluxe.in` / strong password | bootstrap admin, created only if missing |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` | `admin@pilatesdluxe.in` / strong password | bootstrap admin; created if missing, password **rotated on boot** when the env value changes |
 | `PORT` | `8080` | Render injects this automatically |
 
 ### Frontend (`frontend/.env.example`)
