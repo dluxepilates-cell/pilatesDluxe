@@ -9,11 +9,23 @@ services:
     dockerContext: ./backend
     healthCheckPath: /api/actuator/health
     envVars:
-      - key: DB_URL
+      # CHANGE: Render's connectionString is postgres:// (not JDBC) - inject the parts instead and let
+      # application.yml compose jdbc:postgresql://$DB_HOST:$DB_PORT/$DB_NAME (see DB_* keys below)
+      - key: DB_HOST
         fromService:
           type: pserv
           name: pilates-dluxe-db
-          property: connectionString
+          property: host
+      - key: DB_PORT
+        fromService:
+          type: pserv
+          name: pilates-dluxe-db
+          property: port
+      - key: DB_NAME
+        fromService:
+          type: pserv
+          name: pilates-dluxe-db
+          property: database
       - key: DB_USERNAME
         fromService:
           type: pserv
@@ -30,7 +42,7 @@ services:
       - key: ADMIN_EMAIL
         value: admin@pilatesdluxe.in
       - key: ADMIN_PASSWORD
-        sync: false # CHANGE: set manually in the Render dashboard
+        sync: false # CHANGE: set in the dashboard when applying the blueprint
       # CHANGE: must exactly match the deployed Vercel URL (add any custom domains, comma separated)
       - key: CORS_ORIGIN
         sync: false

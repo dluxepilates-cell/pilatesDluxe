@@ -139,7 +139,7 @@ refund → RBAC → admin CRUD → swagger) was executed against a live API + Po
 
 | Variable | Example | Notes |
 |---|---|---|
-| `DB_URL` | `jdbc:postgresql://localhost:5432/pilates_dluxe` | full JDBC URL |
+| `DB_URL` | `jdbc:postgresql://localhost:5432/pilates_dluxe` | full JDBC URL (local dev). On Render, `DB_HOST`/`DB_PORT`/`DB_NAME` are injected instead and composed into the JDBC URL |
 | `DB_USERNAME` / `DB_PASSWORD` | `pilates` / `pilates` | DB credentials |
 | `JWT_SECRET` | 32+ random chars | **must** be ≥32 chars; app refuses to boot otherwise |
 | `CORS_ORIGIN` | `https://your-app.vercel.app` | comma-separated allowed origins; never `*` |
@@ -159,7 +159,10 @@ refund → RBAC → admin CRUD → swagger) was executed against a live API + Po
 1. Push this repo to GitHub.
 2. In Render: **New → Blueprint**, select the repo — `render.yaml` provisions:
    - `pilates-dluxe-api` (Docker, free plan, health check `/api/actuator/health`)
-   - `pilates-dluxe-db` (free PostgreSQL; `DB_URL`/`DB_USERNAME`/`DB_PASSWORD` are wired automatically).
+   - `pilates-dluxe-db` (free PostgreSQL).
+   - The blueprint injects `DB_HOST` / `DB_PORT` / `DB_NAME` / `DB_USERNAME` / `DB_PASSWORD` from the database
+     service; `application.yml` composes the JDBC URL from them. (Render's raw `connectionString` is a
+     `postgres://` URL, which Spring's datasource cannot use directly — that's why the parts are wired instead.)
 3. Set the two manual env vars on the API service:
    - `JWT_SECRET` (or let the blueprint `generateValue` handle it) —
    - `CORS_ORIGIN` → your Vercel URL(s), e.g. `https://pilates-dluxe.vercel.app` (comma-separate extra domains)
