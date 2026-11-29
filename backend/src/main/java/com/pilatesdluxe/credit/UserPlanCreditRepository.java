@@ -16,6 +16,10 @@ public interface UserPlanCreditRepository extends JpaRepository<UserPlanCredit, 
 
     boolean existsByPlanId(Long planId);
 
+    // CHANGE: admin roster - fetch all active bundles (with plan names) for a batch of members in one query
+    @Query("SELECT c FROM UserPlanCredit c JOIN FETCH c.plan WHERE c.user.id IN :userIds AND c.status = 'ACTIVE'")
+    List<UserPlanCredit> findActiveWithPlanForUsers(@Param("userIds") List<Long> userIds);
+
     // CHANGE: row-locked selection of the earliest-expiring usable credit so concurrent bookings cannot double-spend
     @Lock(LockModeType.PESSIMISTIC_WRITE)
     @Query("SELECT c FROM UserPlanCredit c WHERE c.user.id = :userId AND c.status = 'ACTIVE' " +

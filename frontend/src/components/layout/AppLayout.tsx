@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { Link, NavLink, useNavigate } from "react-router-dom";
-import { CalendarDays, CreditCard, LayoutDashboard, LogOut, Moon, Settings2, ShieldCheck, Sun, Sparkles } from "lucide-react";
+import { CalendarDays, CreditCard, LayoutDashboard, LogOut, Moon, Settings2, ShieldCheck, Sun, Sparkles, Users } from "lucide-react";
 import { useAuth } from "@/features/auth/AuthContext";
 import { cn } from "@/lib/format";
 import { initialTheme, saveTheme } from "@/lib/theme";
@@ -52,6 +52,10 @@ export function AppLayout({ children }: { children: ReactNode }) {
                 </NavLink>
                 <NavLink to="/admin/schedules" className={linkClass} end>
                   <CalendarDays className="mr-1 inline h-4 w-4" /> Schedules
+                </NavLink>
+                {/* CHANGE: staff member roster - customer info + bookings (admin-only) */}
+                <NavLink to="/admin/members" className={linkClass} end>
+                  <Users className="mr-1 inline h-4 w-4" /> Members
                 </NavLink>
               </>
             ) : user ? (

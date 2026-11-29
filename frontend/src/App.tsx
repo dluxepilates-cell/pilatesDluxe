@@ -12,6 +12,7 @@ import { BookPage } from "@/features/schedules/BookPage";
 import { DashboardPage } from "@/features/dashboard/DashboardPage";
 import { PlansAdminPage } from "@/features/admin/PlansAdminPage";
 import { SchedulesAdminPage } from "@/features/admin/SchedulesAdminPage";
+import { MembersAdminPage } from "@/features/admin/MembersAdminPage";
 import { AppLayout } from "@/components/layout/AppLayout";
 import { AdminRoute, ProtectedRoute } from "@/components/layout/guards";
 
@@ -54,6 +55,14 @@ export default function App() {
                   element={
                     <AdminRoute>
                       <PlansAdminPage />
+                    </AdminRoute>
+                  }
+                />
+                <Route
+                  path="/admin/members"
+                  element={
+                    <AdminRoute>
+                      <MembersAdminPage />
                     </AdminRoute>
                   }
                 />

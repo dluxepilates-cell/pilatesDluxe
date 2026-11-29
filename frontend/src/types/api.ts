@@ -84,6 +84,34 @@ export interface Dashboard {
   stats: DashboardStats;
 }
 
+// CHANGE: admin member roster types (staff console for customer info + bookings)
+export type MemberStatus = "ACTIVE" | "EXPIRING_SOON" | "NO_CREDITS";
+
+export interface AdminMember {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+  joinedAt: string;
+  planName: string | null;
+  remainingSessions: number;
+  activeCredits: number;
+  expiresAt: string | null;
+  status: MemberStatus;
+  upcomingCount: number;
+}
+
+export interface AdminMemberDetail {
+  id: number;
+  name: string;
+  email: string;
+  phone: string | null;
+  joinedAt: string;
+  credits: Credit[];
+  upcomingBookings: Booking[];
+  history: Booking[];
+}
+
 // CHANGE: consistent error envelope from the backend's GlobalExceptionHandler
 export interface ApiErrorBody {
   timestamp: string;

@@ -62,6 +62,11 @@ pilates-dluxe/
 - **Schedules**: admins CRUD weekly slots (`class type`, `trainer`, ISO day 1–7, start time, duration,
   capacity, active toggle). The public grid shows any date within the 14-day booking window with **live
   seats-left** per slot.
+- **Member roster (admin)**: staff console listing every member with contact info, active plan, remaining
+  sessions, expiry alerts (bundles expiring within 7 days are flagged), upcoming booking counts and search
+  by name/email/phone. Clicking a member opens their credit bundles + upcoming/history bookings.
+  *(Trainers are currently names on schedules, not login accounts — a `TRAINER` role with per-trainer views
+  would be the natural next increment.)*
 - **Booking engine**: consumes the **earliest-expiring usable credit** (row-locked `SELECT … FOR UPDATE`), a
   **pessimistic lock on the schedule row** serialises concurrent bookings (no overbooking), a partial unique
   index blocks double-booking the same slot, and an overlap check prevents two classes in the same time window.
@@ -82,6 +87,7 @@ pilates-dluxe/
 | `GET /dashboard/me` | USER | aggregated dashboard |
 | `GET/POST/PUT/DELETE /admin/plans…` | **ADMIN** | plan CRUD |
 | `GET/POST/PUT/DELETE /admin/schedules…` | **ADMIN** | schedule CRUD |
+| `GET /admin/members?q=`, `GET /admin/members/{id}` | **ADMIN** | member roster (plan status, sessions left, expiry alerts) + per-member credit/bookings drill-down |
 | `GET /actuator/health` | public | Render health check |
 | Swagger UI | public | `{host}/api/swagger-ui.html` (+ `/api/v3/api-docs`) |
 
@@ -143,7 +149,7 @@ npm run dev                         # → http://localhost:5173
 **Quality gates**
 
 ```bash
-cd backend  && mvn test        # 18 unit tests (JWT, auth service, booking engine rules)
+cd backend  && mvn test        # 23 unit tests (JWT, auth service, booking engine rules, admin roster)
 cd frontend && npm run build   # tsc --noEmit + Vite production build
 ```
 
@@ -219,8 +225,8 @@ Render domains are cross-site; that is also why `CORS_ORIGIN` must list the exac
 - **Payments are mocked**: `POST /credits/purchase` grants credits immediately. For production, integrate
   Razorpay/PayU: create an order server-side, capture the webhook, and only then insert the credit bundle.
 - Single active refresh token per user (one device session) — a `refresh_tokens` table would allow multiple devices.
-- Admin cannot yet see a member roster (the original demo's mock roster) — data model supports it via
-  `user_plan_credits`; UI is the next increment.
+- Trainers are names on schedules, not login accounts — a `TRAINER` role with per-trainer class views is the
+  natural next increment.
 - Emails/SMS (booking confirmations, expiry reminders) are out of scope; `user_plan_credits.expires_at`
   already drives the hourly expiry sweep.
 
@@ -238,7 +244,7 @@ state. Key changes (all marked inline with `// CHANGE:` comments):
 | Dashboard | None | `/dashboard/me` aggregation + UI (credits, history, stats) |
 | Frontend | One 750-line `.jsx` file | TypeScript + Vite + Tailwind, feature-based modules, React Query, RHF + Zod, axios interceptors |
 | Backend | None | Spring Boot 3 API with layered services, DTOs, Flyway, Swagger, global error handling |
-| Tests | None | 18 backend unit tests + 29-check API smoke suite, both green |
+| Tests | None | 23 backend unit tests + 29-check API smoke suite, both green |
 
 ## 9. Useful commands
 

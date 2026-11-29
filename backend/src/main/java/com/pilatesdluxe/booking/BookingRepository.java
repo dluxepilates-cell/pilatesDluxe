@@ -33,4 +33,9 @@ public interface BookingRepository extends JpaRepository<Booking, Long> {
             "AND (b.status = 'CANCELLED' OR b.bookingDate < :today) " +
             "ORDER BY b.bookingDate DESC, b.schedule.startTime DESC")
     List<Booking> findHistory(@Param("userId") Long userId, @Param("today") LocalDate today);
+
+    // CHANGE: admin roster - upcoming booking counts per member in a single grouped query (Object[]{userId, count})
+    @Query("SELECT b.user.id, COUNT(b) FROM Booking b WHERE b.status = 'BOOKED' AND b.bookingDate >= :today " +
+            "GROUP BY b.user.id")
+    List<Object[]> countUpcomingBookingsByUser(@Param("today") LocalDate today);
 }
